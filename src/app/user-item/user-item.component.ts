@@ -1,5 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
-import { DUMMY_USERS } from '../dummy-users';
+import { Component,Input } from '@angular/core';
 
 export interface UserItem {
   id: string;
@@ -16,19 +15,10 @@ export interface UserItem {
   styleUrl: './user-item.component.css'
 })
 export class UserItemComponent {
+  @Input({required: true}) name!: string;
+  @Input({required: true}) image!: string;
 
-  private getRandomUser(): UserItem  {
-  const getRandomIndex = () => {
-    return Math.floor(Math.random() * DUMMY_USERS.length); 
+  get userImage() {
+    return "assets/users/" + this.image;
   }
-  return DUMMY_USERS[getRandomIndex()];
-}
-
-  currentUser = signal(this.getRandomUser());
-  userImage = computed(() => "assets/users/" + this.currentUser().avatar)  
-
-  onChangeCurrentUser() {
-    this.currentUser.set(this.getRandomUser());
-  }
-
 }

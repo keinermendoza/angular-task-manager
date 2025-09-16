@@ -3,7 +3,13 @@
 <main>
     <ul id="users">
         <li>
-            <app-user-item />
+            <app-user-item [name]="users[0].name" [image]="users[0].avatar" />
+        </li>
+        <li>
+            <app-user-item [name]="users[0].name" [image]="users[0].avatar" />
+        </li>
+        <li>
+            <app-user-item [name]="users[0].name" [image]="users[0].avatar" />
         </li>
     </ul>
 </main>
