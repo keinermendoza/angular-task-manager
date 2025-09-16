@@ -1,6 +1,6 @@
 <div>
     <button (click)="onChangeCurrentUser()">
-        <img [src]="userImage" alt="{{currentUser().name}}">
+        <img [src]="userImage()" alt="{{currentUser().name}}">
         <span>{{currentUser().name}}</span>
     </button>
 </div>
