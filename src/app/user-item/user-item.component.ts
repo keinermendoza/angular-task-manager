@@ -1,4 +1,4 @@
-import { Component,Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 export interface UserItem {
   id: string;
@@ -6,19 +6,24 @@ export interface UserItem {
   avatar: string;
 }
 
-
 @Component({
   selector: 'app-user-item',
   standalone: true,
   imports: [],
   templateUrl: './user-item.component.html',
-  styleUrl: './user-item.component.css'
+  styleUrl: './user-item.component.css',
 })
 export class UserItemComponent {
-  @Input({required: true}) name!: string;
-  @Input({required: true}) image!: string;
+  @Input({ required: true }) id!: string;
+  @Input({ required: true }) name!: string;
+  @Input({ required: true }) image!: string;
+  @Output() select = new EventEmitter();
 
   get userImage() {
-    return "assets/users/" + this.image;
+    return 'assets/users/' + this.image;
+  }
+
+  onSelectUserItem() {
+    this.select.emit(this.id);
   }
 }

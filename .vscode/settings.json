@@ -1,0 +1,13 @@
+{
+  "editor.defaultFormatter": "esbenpp.pretier-vscodee",
+  "editor.formatOnSave": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenpp.pretier-vscodee"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenpp.pretier-vscodee"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenpp.pretier-vscodee"
+  }
+}

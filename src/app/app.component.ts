@@ -8,9 +8,13 @@ import { DUMMY_USERS } from './dummy-users';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, UserItemComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'new-project-fundamentals';
   users = DUMMY_USERS;
+
+  onSelectUser(id: string) {
+    console.log('recibed ' + id);
+  }
 }
