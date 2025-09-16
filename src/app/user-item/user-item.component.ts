@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { DUMMY_USERS } from '../dummy-users';
 
 export interface UserItem {
@@ -25,12 +25,10 @@ export class UserItemComponent {
 }
 
   currentUser = signal(this.getRandomUser());
+  userImage = computed(() => "assets/users/" + this.currentUser().avatar)  
 
   onChangeCurrentUser() {
     this.currentUser.set(this.getRandomUser());
   }
 
-  get userImage(): string {
-    return "assets/users/" + this.currentUser().avatar
-  };
 }
